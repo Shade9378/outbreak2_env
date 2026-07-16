@@ -1,4 +1,4 @@
-# python generate_grid.py data\maps\1_wild_things\1_near_zoo.png 64 64 0.35 0.01
+# python3 create_gridmap.py data\maps\1_wild_things\1_near_zoo.png 64 64 0.35 0.01
 
 import argparse
 import json
@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-# Semantic cell types
 FLOOR = 0
 WALL = 1
 DOOR = 2
@@ -18,11 +17,9 @@ def classify_pixel(r, g, b):
     Return semantic class for one RGB pixel.
     """
 
-    # Orange/yellow doors
     if r > 150 and g > 100 and b < 120:
         return DOOR
 
-    # Green floor
     if g > 70 and g > r + 20 and g > b + 20:
         return FLOOR
 
