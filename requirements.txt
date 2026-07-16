@@ -2,3 +2,4 @@ gymnasium
 numpy 
 vgamepad 
 pcsx2-interface
+Pillow
