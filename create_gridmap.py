@@ -1,6 +1,11 @@
+# python generate_grid.py data\maps\1_wild_things\1_near_zoo.png 64 64 0.35 0.01
+
+import argparse
+import json
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
-import json
 
 # Semantic cell types
 FLOOR = 0
@@ -26,8 +31,8 @@ def classify_pixel(r, g, b):
 
 def generate_semantic_grid(
     image_path,
-    grid_width=32,
-    grid_height=32,
+    grid_width=64,
+    grid_height=64,
     floor_threshold=0.35,
     door_threshold=0.01,
 ):
@@ -97,23 +102,80 @@ def save_grid_rows_one_line(grid_list, output_filename):
         outfile.write("]\n")
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Generate a semantic occupancy grid from an annotated map image."
+    )
+
+    parser.add_argument(
+        "map_file",
+        help="Path to the annotated map image. Required.",
+    )
+
+    parser.add_argument(
+        "grid_width",
+        nargs="?",
+        type=int,
+        default=64,
+        help="Grid width. Optional. Default: 64.",
+    )
+
+    parser.add_argument(
+        "grid_height",
+        nargs="?",
+        type=int,
+        default=64,
+        help="Grid height. Optional. Default: 64.",
+    )
+
+    parser.add_argument(
+        "floor_threshold",
+        nargs="?",
+        type=float,
+        default=0.35,
+        help="Minimum floor pixel ratio for a cell to be marked as floor. Optional. Default: 0.35.",
+    )
+
+    parser.add_argument(
+        "door_threshold",
+        nargs="?",
+        type=float,
+        default=0.01,
+        help="Minimum door pixel ratio for a cell to be marked as door. Optional. Default: 0.01.",
+    )
+
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    map_file = r"data\maps\1_wild_things\1_near_zoo.png"
+    args = parse_args()
+
+    map_file = args.map_file
+    grid_width = args.grid_width
+    grid_height = args.grid_height
+    floor_threshold = args.floor_threshold
+    door_threshold = args.door_threshold
 
     semantic_grid = generate_semantic_grid(
         map_file,
-        grid_width=64,
-        grid_height=64,
-        floor_threshold=0.35,
-        door_threshold=0.01,
+        grid_width=grid_width,
+        grid_height=grid_height,
+        floor_threshold=floor_threshold,
+        door_threshold=door_threshold,
     )
 
     grid_list = semantic_grid.tolist()
 
-    output_filename = "near_zoo_grid.json"
+    map_path = Path(map_file)
+    output_filename = f"{map_path.stem}_grid.json"
+
     save_grid_rows_one_line(grid_list, output_filename)
 
     unique, counts = np.unique(semantic_grid, return_counts=True)
     print("Cell counts:", dict(zip(unique.tolist(), counts.tolist())))
 
+    print(f"Map file: {map_file}")
+    print(f"Grid size: {grid_width}x{grid_height}")
+    print(f"Floor threshold: {floor_threshold}")
+    print(f"Door threshold: {door_threshold}")
     print(f"Success! Semantic grid map saved to {output_filename}")
