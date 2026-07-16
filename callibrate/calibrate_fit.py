@@ -1,20 +1,16 @@
+import argparse
 import json
+from pathlib import Path
+
 import numpy as np
-
-
-GRID_WIDTH = 64
-GRID_HEIGHT = 64
-
-CALIBRATION_FILE = "near_zoo_calibration_points.json"
-OUTPUT_FILE = "near_zoo_calibration.json"
 
 
 def fit_affine(points):
     """
     Fit:
 
-        grid_col = c0 * pos_a + c1 * pos_b + c2
         grid_row = r0 * pos_a + r1 * pos_b + r2
+        grid_col = c0 * pos_a + c1 * pos_b + c2
 
     using least squares.
     """
@@ -23,10 +19,7 @@ def fit_affine(points):
         raise ValueError("Need at least 3 calibration points for affine calibration.")
 
     x = np.array(
-        [
-            [p["pos_a"], p["pos_b"], 1.0]
-            for p in points
-        ],
+        [[p["pos_a"], p["pos_b"], 1.0] for p in points],
         dtype=np.float64,
     )
 
@@ -39,27 +32,87 @@ def fit_affine(points):
     return row_coeff, col_coeff
 
 
-def main():
-    with open(CALIBRATION_FILE, "r", encoding="utf-8") as f:
+def load_points(points_file):
+    with open(points_file, "r", encoding="utf-8") as f:
         points = json.load(f)
 
+    if not isinstance(points, list):
+        raise ValueError("Calibration points file must contain a JSON list.")
+
+    return points
+
+
+def save_calibration(output_file, calibration):
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(calibration, f, indent=4)
+
+
+def build_calibration(points, grid_width, grid_height):
     row_coeff, col_coeff = fit_affine(points)
 
-    calibration = {
-        "grid_width": GRID_WIDTH,
-        "grid_height": GRID_HEIGHT,
+    return {
+        "grid_width": grid_width,
+        "grid_height": grid_height,
         "row_coeff": row_coeff.tolist(),
         "col_coeff": col_coeff.tolist(),
         "points_used": points,
     }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(calibration, f, indent=4)
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Fit a calibration from PCSX2 memory coordinates to semantic grid coordinates."
+    )
+
+    parser.add_argument(
+        "points_file",
+        help="Input calibration points JSON file.",
+    )
+
+    parser.add_argument(
+        "output_file",
+        help="Output fitted calibration JSON file.",
+    )
+
+    parser.add_argument(
+        "--grid-width",
+        type=int,
+        default=64,
+        help="Semantic grid width. Default: 64.",
+    )
+
+    parser.add_argument(
+        "--grid-height",
+        type=int,
+        default=64,
+        help="Semantic grid height. Default: 64.",
+    )
+
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+
+    points = load_points(args.points_file)
+
+    calibration = build_calibration(
+        points=points,
+        grid_width=args.grid_width,
+        grid_height=args.grid_height,
+    )
+
+    save_calibration(args.output_file, calibration)
 
     print("Calibration saved.")
-    print(f"row_coeff = {row_coeff}")
-    print(f"col_coeff = {col_coeff}")
-    print(f"Output file: {OUTPUT_FILE}")
+    print(f"Input points file: {args.points_file}")
+    print(f"Output file: {args.output_file}")
+    print(f"Grid size: {args.grid_width}x{args.grid_height}")
+    print(f"row_coeff = {calibration['row_coeff']}")
+    print(f"col_coeff = {calibration['col_coeff']}")
 
 
 if __name__ == "__main__":
