@@ -8,39 +8,27 @@ from pathlib import Path
 import msvcrt
 
 
-def parse_int(value):
-    """
-    Accepts decimal or hex strings.
+# Confirmed authoritative Alyssa movement-position addresses
+PLAYER_POS_A_ADDR = 0x004C5E48
+PLAYER_POS_B_ADDR = 0x004C5E50
 
-    Examples:
-        5000000
-        0x004C5E48
-    """
-    return int(value, 0)
+# Required for pcsx2_interface on this Windows/MSYS2 setup
+DEFAULT_DLL_DIR = r"C:\msys64\ucrt64\bin"
+
+POLL_INTERVAL = 0.1
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Log calibration points by matching live PCSX2 memory coordinates to semantic grid row/col."
+        description=(
+            "Log calibration points by matching live PCSX2 memory coordinates "
+            "to semantic grid row/col."
+        )
     )
 
     parser.add_argument(
         "output_file",
         help="Output calibration points JSON file.",
-    )
-
-    parser.add_argument(
-        "--pos-a-addr",
-        type=parse_int,
-        default=0x004C5E48,
-        help="Memory address for player position A. Default: 0x004C5E48.",
-    )
-
-    parser.add_argument(
-        "--pos-b-addr",
-        type=parse_int,
-        default=0x004C5E50,
-        help="Memory address for player position B. Default: 0x004C5E50.",
     )
 
     parser.add_argument(
@@ -59,8 +47,8 @@ def parse_args():
 
     parser.add_argument(
         "--dll-dir",
-        default=r"C:\msys64\ucrt64\bin",
-        help="Directory containing required MinGW/MSYS2 DLLs. Default: C:\\msys64\\ucrt64\\bin.",
+        default=DEFAULT_DLL_DIR,
+        help=f"Directory containing required MSYS2 DLLs. Default: {DEFAULT_DLL_DIR}",
     )
 
     parser.add_argument(
@@ -75,7 +63,9 @@ def parse_args():
 def setup_pcsx2_interface(dll_dir):
     """
     Import pcsx2_interface after adding the DLL directory.
-    This is needed on this Windows setup because pcsx2_interface depends on MSYS2 DLLs.
+
+    This is needed on this Windows setup because pcsx2_interface depends on
+    MSYS2/MinGW runtime DLLs.
     """
     if dll_dir:
         os.add_dll_directory(dll_dir)
@@ -86,6 +76,10 @@ def setup_pcsx2_interface(dll_dir):
 
 
 def read_u32(pcsx2_interface, address: int) -> int:
+    """
+    pcsx2_interface does not have read_uint32,
+    so read signed int32 and reinterpret it as unsigned.
+    """
     return pcsx2_interface.read_int32(address) & 0xFFFFFFFF
 
 
@@ -132,29 +126,29 @@ def ask_for_grid_position(grid_width, grid_height):
     return label, row, col
 
 
-def main():
-    args = parse_args()
-
-    pcsx2_interface = setup_pcsx2_interface(args.dll_dir)
-
-    if args.append:
-        points = load_existing_points(args.output_file)
-    else:
-        points = []
-
+def connect_to_pcsx2(pcsx2_interface):
     print("Connecting to PCSX2...")
     pcsx2_interface.connect()
 
     if not pcsx2_interface.is_connected():
-        print("Failed to connect to PCSX2 IPC.")
-        return
+        raise RuntimeError("Failed to connect to PCSX2 IPC.")
 
     print("Connected.")
+
+
+def read_current_position(pcsx2_interface):
+    pos_a = read_float32(pcsx2_interface, PLAYER_POS_A_ADDR)
+    pos_b = read_float32(pcsx2_interface, PLAYER_POS_B_ADDR)
+
+    return pos_a, pos_b
+
+
+def print_settings(args):
     print()
     print("Calibration logging settings:")
     print(f"  output_file = {args.output_file}")
-    print(f"  pos_a_addr  = 0x{args.pos_a_addr:08X}")
-    print(f"  pos_b_addr  = 0x{args.pos_b_addr:08X}")
+    print(f"  pos_a_addr  = 0x{PLAYER_POS_A_ADDR:08X}")
+    print(f"  pos_b_addr  = 0x{PLAYER_POS_B_ADDR:08X}")
     print(f"  grid_size   = {args.grid_width}x{args.grid_height}")
     print(f"  append      = {args.append}")
     print()
@@ -166,9 +160,27 @@ def main():
     print("Example: spawn, 42, 18")
     print()
 
+
+def main():
+    args = parse_args()
+
+    pcsx2_interface = setup_pcsx2_interface(args.dll_dir)
+
+    if args.append:
+        points = load_existing_points(args.output_file)
+    else:
+        points = []
+
+    try:
+        connect_to_pcsx2(pcsx2_interface)
+    except RuntimeError as e:
+        print(f"Fatal Error: {e}")
+        return
+
+    print_settings(args)
+
     while True:
-        pos_a = read_float32(pcsx2_interface, args.pos_a_addr)
-        pos_b = read_float32(pcsx2_interface, args.pos_b_addr)
+        pos_a, pos_b = read_current_position(pcsx2_interface)
 
         print(
             f"\rpos_a={pos_a:12.4f} | pos_b={pos_b:12.4f} | saved={len(points)}",
@@ -212,7 +224,7 @@ def main():
                 print(f"Saved {len(points)} points to {args.output_file}")
                 break
 
-        time.sleep(0.1)
+        time.sleep(POLL_INTERVAL)
 
 
 if __name__ == "__main__":
