@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/vwxyzjn/cleanrl",
+  "commit": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+  "files": {
+    "ppo.py": {
+      "upstream_path": "cleanrl/ppo.py",
+      "sha256": "d8dfbb7ac0b21e747b77d6e6673e566db4d6cdacc83bcebcd19cf87ad0e459ae"
+    },
+    "ppo_continuous_action.py": {
+      "upstream_path": "cleanrl/ppo_continuous_action.py",
+      "sha256": "326dd8678bf9cc51abec833eb551ef2409a3804d604b689e1f0a084eca41f655"
+    },
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "c6c269472eecb009754856b5fe1029ee53b99b986f57bf22ad7c747b04799c69"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "outcome": "unknown",
+  "verified": false,
+  "end_ns": null,
+  "invalid_intervals": [],
+  "notes": "Set success/failure only after reviewing the recording. end_ns is relative to this session's shared host clock. Stopping recording is not a failure. invalid_intervals are [start_ns,end_ns] pairs. Game-score export additionally requires a verified result_score and score_recorded_ns at or after end_ns.",
+  "score_verified": false,
+  "result_score": null,
+  "score_recorded_ns": null
+}

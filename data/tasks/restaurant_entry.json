@@ -1,0 +1,13 @@
+{
+  "kind": "reach_location",
+  "name": "enter_elephant_restaurant",
+  "room": "0400300",
+  "position": [13190.0, 14700.0],
+  "radius": 180,
+  "horizon": 512,
+  "distance_scale": 4000,
+  "success_mode": "room_entry",
+  "success_room": "0400100",
+  "door_index": 0,
+  "success_definition": "Enter room 0400100 and finish the uncontrollable traversal; proximity alone never succeeds"
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "description": "Manually logged map objects using direct grid clicks, click-drag rectangular selections, or live Alyssa position.",
+  "grid_file": "data\\gridmaps\\1_wild_things\\1_near_zoo_grid.json",
+  "calibration_file": "data\\calibrations\\1_wild_things\\near_zoo_calibration.json",
+  "objects": [
+    {
+      "name": "obstacle 1",
+      "pos_a": null,
+      "pos_b": null,
+      "grid_row": 42,
+      "grid_col": 35,
+      "row_float": null,
+      "col_float": null,
+      "cell_type": null,
+      "cells": [
+        {
+          "grid_row": 42,
+          "grid_col": 35,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 36,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 37,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 38,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 39,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 40,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 41,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 42,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 43,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 44,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 45,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 46,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 47,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 42,
+          "grid_col": 48,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 35,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 36,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 37,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 38,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 39,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 40,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 41,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 42,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 43,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 44,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 45,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 46,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 47,
+          "cell_type": 0
+        },
+        {
+          "grid_row": 43,
+          "grid_col": 48,
+          "cell_type": 0
+        }
+      ],
+      "bbox": {
+        "min_row": 42,
+        "max_row": 43,
+        "min_col": 35,
+        "max_col": 48
+      },
+      "source": "manual_grid_drag_object_mapper"
+    }
+  ]
+}

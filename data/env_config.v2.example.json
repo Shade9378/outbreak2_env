@@ -1,0 +1,41 @@
+{
+  "schema": "outbreak.telemetry.v2",
+  "port": 28011,
+  "player": 1,
+  "action_mode": "tank",
+  "control_type": null,
+  "semantic_timing": {
+    "move": 4,
+    "ready": 24,
+    "attack": 3,
+    "tap": 3,
+    "release": 2,
+    "quick_turn": 4,
+    "reload": 4
+  },
+  "controls_verified": false,
+  "scenario_file": "derived/wild_things_scenario.json",
+  "map_resolution": 32,
+  "enemy_bases": [],
+  "item_count": 255,
+  "reset": {
+    "slot": 10,
+    "state_file": null,
+    "expected": {},
+    "settle_seconds": 0.2,
+    "timeout_seconds": 10.0
+  },
+  "success_condition": null,
+  "failure_condition": null,
+  "results_ready": null,
+  "env": {
+    "reward_mode": "zero",
+    "updates_per_action": 4,
+    "max_steps": 10000,
+    "step_timeout": 5.0,
+    "transition_timeout": 30.0,
+    "result_timeout": 30.0,
+    "poll_interval": 0.002,
+    "score_scale": 1.0
+  }
+}

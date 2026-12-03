@@ -1,0 +1,120 @@
+{
+    "grid_width": 64,
+    "grid_height": 64,
+    "row_coeff": [
+        -0.002008387574267647,
+        0.012283830007466922,
+        -105.73426570690842
+    ],
+    "col_coeff": [
+        0.014353594255011308,
+        0.0002798276915640399,
+        -163.02357228383372
+    ],
+    "points_used": [
+        {
+            "label": "point_1",
+            "pos_a": 11947.734375,
+            "pos_b": 10800.0,
+            "grid_row": 1,
+            "grid_col": 9,
+            "cell_type": 0
+        },
+        {
+            "label": "point_2",
+            "pos_a": 11625.4482421875,
+            "pos_b": 11121.5693359375,
+            "grid_row": 4,
+            "grid_col": 4,
+            "cell_type": 0
+        },
+        {
+            "label": "point_3",
+            "pos_a": 12368.5673828125,
+            "pos_b": 11139.6796875,
+            "grid_row": 8,
+            "grid_col": 19,
+            "cell_type": 0
+        },
+        {
+            "label": "point_4",
+            "pos_a": 11712.037109375,
+            "pos_b": 11313.044921875,
+            "grid_row": 11,
+            "grid_col": 11,
+            "cell_type": 0
+        },
+        {
+            "label": "point_5",
+            "pos_a": 12605.16015625,
+            "pos_b": 11749.130859375,
+            "grid_row": 17,
+            "grid_col": 22,
+            "cell_type": 0
+        },
+        {
+            "label": "point_6",
+            "pos_a": 12635.390625,
+            "pos_b": 13189.787109375,
+            "grid_row": 30,
+            "grid_col": 23,
+            "cell_type": 0
+        },
+        {
+            "label": "point_7",
+            "pos_a": 13050.0,
+            "pos_b": 13344.6376953125,
+            "grid_row": 32,
+            "grid_col": 29,
+            "cell_type": 0
+        },
+        {
+            "label": "point_8",
+            "pos_a": 11809.9501953125,
+            "pos_b": 14675.0,
+            "grid_row": 52,
+            "grid_col": 11,
+            "cell_type": 0
+        },
+        {
+            "label": "point_9",
+            "pos_a": 13150.0,
+            "pos_b": 14676.630859375,
+            "grid_row": 47,
+            "grid_col": 29,
+            "cell_type": 0
+        },
+        {
+            "label": "point_10",
+            "pos_a": 13204.333984375,
+            "pos_b": 15100.0,
+            "grid_row": 54,
+            "grid_col": 31,
+            "cell_type": 0
+        },
+        {
+            "label": "point_11",
+            "pos_a": 14035.0,
+            "pos_b": 15276.9833984375,
+            "grid_row": 53,
+            "grid_col": 41,
+            "cell_type": 0
+        },
+        {
+            "label": "point_12",
+            "pos_a": 14464.884765625,
+            "pos_b": 14565.0,
+            "grid_row": 45,
+            "grid_col": 49,
+            "cell_type": 0
+        },
+        {
+            "label": "point_13",
+            "pos_a": 14550.0,
+            "pos_b": 14514.9697265625,
+            "grid_row": 42,
+            "grid_col": 50,
+            "cell_type": 0
+        }
+    ]
+}

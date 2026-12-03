@@ -1,0 +1,126 @@
+{
+  "verified": false,
+  "mode": "modern",
+  "deadzone": 0.15,
+  "description": "SDL standardized channels. Verify these against your PCSX2 Type A bindings, including trigger ranges and stick Y direction. No tank conversion is performed.",
+  "channels": {
+    "stick_x": {
+      "path": [
+        "standard",
+        "axes",
+        "CONTROLLER_AXIS_LEFTX"
+      ],
+      "scale": 3.051850947599719e-05
+    },
+    "stick_y": {
+      "path": [
+        "standard",
+        "axes",
+        "CONTROLLER_AXIS_LEFTY"
+      ],
+      "scale": 3.051850947599719e-05
+    },
+    "up": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_DPAD_UP"
+      ]
+    },
+    "down": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_DPAD_DOWN"
+      ]
+    },
+    "left": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_DPAD_LEFT"
+      ]
+    },
+    "right": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_DPAD_RIGHT"
+      ]
+    },
+    "cross": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_A"
+      ]
+    },
+    "square": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_X"
+      ]
+    },
+    "circle": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_B"
+      ]
+    },
+    "triangle": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_Y"
+      ]
+    },
+    "l1": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_LEFTSHOULDER"
+      ]
+    },
+    "r1": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_RIGHTSHOULDER"
+      ]
+    },
+    "l2": {
+      "path": [
+        "standard",
+        "axes",
+        "CONTROLLER_AXIS_TRIGGERLEFT"
+      ],
+      "scale": 3.051850947599719e-05
+    },
+    "r2": {
+      "path": [
+        "standard",
+        "axes",
+        "CONTROLLER_AXIS_TRIGGERRIGHT"
+      ],
+      "scale": 3.051850947599719e-05
+    },
+    "start": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_START"
+      ]
+    },
+    "select": {
+      "path": [
+        "standard",
+        "buttons",
+        "CONTROLLER_BUTTON_BACK"
+      ]
+    }
+  },
+  "raw_menu_buttons": true,
+  "exclude_raw_pause": true
+}

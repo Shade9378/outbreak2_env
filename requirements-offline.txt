@@ -1,0 +1,24 @@
+# these deps goes in a separate environment or .offline_deps
+d3rlpy==2.8.1
+gymnasium==1.0.0
+gym==0.26.2
+gym_notices==0.1.0
+scikit-learn==1.7.2
+marshmallow==3.26.1
+dataclasses-json==0.6.7
+torch>=2.5
+numpy>=1.26
+h5py
+scipy
+tqdm
+click
+structlog
+joblib
+threadpoolctl
+typing-inspect
+mypy-extensions
+cloudpickle
+farama-notifications
+packaging
+typing-extensions
+colorama

@@ -1,0 +1,16 @@
+{
+  "kind": "reach_location",
+  "name": "reach_restaurant_door",
+  "room": "0400300",
+  "position": [
+    13190.0,
+    14700.0
+  ],
+  "radius": 180,
+  "horizon": 512,
+  "distance_scale": 4000,
+  "door_index": 0,
+  "door_target_room": "0400100",
+  "success_definition": "Reach the verified restaurant entrance within 180 world units or enter room 0400100",
+  "success_room": "0400100"
+}

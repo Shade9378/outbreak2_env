@@ -1,0 +1,13 @@
+{
+  "kind": "reach_location",
+  "name": "short_forward_500",
+  "room": "0400300",
+  "position": [
+    12158.449275405663,
+    11544.043939966587
+  ],
+  "radius": 100,
+  "horizon": 128,
+  "distance_scale": 4000,
+  "success_definition": "Reach within100 world units of a point500 units along the saved initial heading; not the restaurant door"
+}

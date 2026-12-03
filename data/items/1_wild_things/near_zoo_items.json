@@ -1,0 +1,51 @@
+{
+  "description": "Manually logged item coordinates using either live Alyssa position or direct grid-cell clicks.",
+  "grid_file": "data\\gridmaps\\1_wild_things\\1_near_zoo_grid.json",
+  "calibration_file": "data\\calibrations\\1_wild_things\\near_zoo_calibration.json",
+  "items": [
+    {
+      "name": "item_1",
+      "pos_a": null,
+      "pos_b": null,
+      "grid_row": 42,
+      "grid_col": 36,
+      "row_float": null,
+      "col_float": null,
+      "cell_type": 0,
+      "source": "manual_grid_click_item_logger"
+    },
+    {
+      "name": "item_2",
+      "pos_a": null,
+      "pos_b": null,
+      "grid_row": 42,
+      "grid_col": 41,
+      "row_float": null,
+      "col_float": null,
+      "cell_type": 0,
+      "source": "manual_grid_click_item_logger"
+    },
+    {
+      "name": "item_3",
+      "pos_a": null,
+      "pos_b": null,
+      "grid_row": 42,
+      "grid_col": 45,
+      "row_float": null,
+      "col_float": null,
+      "cell_type": 0,
+      "source": "manual_grid_click_item_logger"
+    },
+    {
+      "name": "item_4",
+      "pos_a": null,
+      "pos_b": null,
+      "grid_row": 43,
+      "grid_col": 33,
+      "row_float": null,
+      "col_float": null,
+      "cell_type": 0,
+      "source": "manual_grid_click_item_logger"
+    }
+  ]
+}

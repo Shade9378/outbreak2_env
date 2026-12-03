@@ -1,0 +1,37 @@
+{
+  "kind": "notebook_gate",
+  "version": "notebook_zoo_entry_curriculum_v2",
+  "success_mode": "zoo_entry",
+  "zoo_room": 4,
+  "entrance": [
+    13190,
+    14700
+  ],
+  "notebook": [
+    14430,
+    14470
+  ],
+  "exit": [
+    13270,
+    14700
+  ],
+  "gate": [
+    11700,
+    10800
+  ],
+  "horizon": 1536,
+  "bonuses": {
+    "restaurant_door": 0.2,
+    "restaurant_entry": 0.1,
+    "notebook_acquired": 1.0,
+    "notebook_read_exit": 0.3,
+    "returned_outside": 0.1,
+    "gate_interaction": 0.25,
+    "zoo_entry": 1.0
+  },
+  "gate_entry": [
+    11350,
+    10490
+  ],
+  "require_read_exit": true
+}

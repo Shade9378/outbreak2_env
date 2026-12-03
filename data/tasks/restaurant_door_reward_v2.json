@@ -1,0 +1,26 @@
+{
+  "schema": "outbreak.navigation_learning_preset.v1",
+  "status": "offline-tested; live learning benefit unverified",
+  "learning_objective": {
+    "gamma": 0.995,
+    "reference_updates": 30,
+    "potential_scale": 0.5,
+    "navigation_reward": "distance_cost_potential_v2",
+    "navigation_cost_per_second": 0.001,
+    "reward_scale": 100,
+    "task": {
+      "kind": "reach_location",
+      "name": "reach_restaurant_door",
+      "room": "0400300",
+      "position": [13190.0, 14700.0],
+      "radius": 180,
+      "horizon": 512,
+      "distance_scale": 4000,
+      "door_index": 0,
+      "door_target_room": "0400100",
+      "success_room": "0400100",
+      "success_definition": "Reach the verified restaurant entrance within 180 world units or enter room 0400100"
+    }
+  },
+  "ppo": {"gamma": 0.995, "gae_lambda": 0.995}
+}

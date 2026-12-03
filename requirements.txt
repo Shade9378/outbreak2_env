@@ -1,5 +1,5 @@
-gymnasium 
-numpy 
-vgamepad 
+gymnasium
+numpy
+vgamepad
 pcsx2-interface
-Pillow
+zstandard==0.25.0

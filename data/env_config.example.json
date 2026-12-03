@@ -1,0 +1,27 @@
+{
+  "port": 28011,
+  "reset": {
+    "slot": 10,
+    "state_file": null,
+    "expected": {},
+    "settle_seconds": 0.2,
+    "timeout_seconds": 10.0
+  },
+  "enemy_bases": [
+    "0x004753F0",
+    "0x004761A0",
+    "0x00476F50",
+    "0x00477D00"
+  ],
+  "item_count": 0,
+  "results_ready": null,
+  "failure_condition": null,
+  "env": {
+    "updates_per_action": 4,
+    "max_steps": 10000,
+    "step_timeout": 5.0,
+    "result_timeout": 30.0,
+    "poll_interval": 0.002,
+    "score_scale": 1.0
+  }
+}

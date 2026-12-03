@@ -1,0 +1,31 @@
+{
+  "kind": "notebook_gate",
+  "version": "notebook_restaurant_exit_curriculum_v1",
+  "success_mode": "restaurant_exit",
+  "entrance": [
+    13190,
+    14700
+  ],
+  "notebook": [
+    14430,
+    14470
+  ],
+  "exit": [
+    13270,
+    14700
+  ],
+  "gate": [
+    11700,
+    10800
+  ],
+  "horizon": 1536,
+  "bonuses": {
+    "restaurant_door": 0.2,
+    "restaurant_entry": 0.1,
+    "notebook_acquired": 1.0,
+    "notebook_read_exit": 0.3,
+    "returned_outside": 1.0,
+    "gate_interaction": 0.0
+  },
+  "require_read_exit": true
+}
